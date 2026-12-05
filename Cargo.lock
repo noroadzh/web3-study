@@ -222,6 +222,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ex03-eth-transaction"
+version = "0.1.0"
+dependencies = [
+ "ex01-eth-address",
+ "hex",
+ "k256",
+ "sha3",
+]
+
+[[package]]
 name = "ff"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

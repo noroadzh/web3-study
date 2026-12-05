@@ -11,6 +11,7 @@ cargo test                                       # 运行全部练习的测试
 cargo run -p ex00-mini-chain                     # 练习 0：迷你区块链
 cargo run -p ex01-eth-address --example demo     # 练习 1：私钥 → 地址演示
 cargo run -p ex02-eth-signature --example demo   # 练习 2：用钱包登录演示
+cargo run -p ex03-eth-transaction --example demo # 练习 3：交易从字段到哈希
 ```
 
 ## 开发流程
@@ -31,6 +32,7 @@ exercises/         每个练习一个文件夹（独立 crate：代码、测试�
   00-mini-chain/   练习 0：带 PoW 的迷你区块链
   01-eth-address/  练习 1：私钥 → 以太坊地址
   02-eth-signature/ 练习 2：消息签名与恢复签名者
+  03-eth-transaction/ 练习 3：交易编码与交易哈希
 docs/              环境搭建、设计文档
 openspec/specs/    已归档的功能规格
 openspec/changes/  进行中的变更提案
@@ -40,14 +42,20 @@ CLAUDE.md          Claude Code 项目约定
 
 ## 学习路线
 
-| 阶段 | 内容 | 练习 |
-|------|------|------|
-| 1. 密码学基础 | 哈希（SHA-256 / Keccak-256）、非对称加密、secp256k1 签名、Merkle 树 | [练习 0：迷你 PoW 链](exercises/00-mini-chain/README.md) ✅；[练习 1：私钥 → 以太坊地址](exercises/01-eth-address/README.md) ✅；[练习 2：消息签名与恢复签名者](exercises/02-eth-signature/README.md) ✅；自己实现 Merkle 根 |
-| 2. 区块链原理 | 区块结构、PoW / PoS、UTXO 与账户模型、交易与 nonce | 给迷你链加交易和余额校验 |
-| 3. 以太坊 / EVM | 账户、Gas、ABI、事件日志、JSON-RPC | 用 [alloy](https://github.com/alloy-rs/alloy) 查询余额、发送测试网交易 |
-| 4. 智能合约 | Solidity 基础，[Foundry](https://book.getfoundry.sh) 编写与测试合约 | ERC-20 代币部署到 Sepolia |
-| 5. Rust 链上开发 | [Solana](https://solana.com/docs) + [Anchor](https://www.anchor-lang.com)，或 [Substrate / Polkadot SDK](https://docs.polkadot.com) | 写一个计数器 Program |
-| 6. 安全 | 重入、整数溢出、权限校验、预言机操纵 | 刷 [Ethernaut](https://ethernaut.openzeppelin.com) |
+目标：先看懂以太坊底层（练习 0–6，纯本地计算，用公开数据验证），再连接真实的链（练习 7–9），最终能在自己的项目（如支持 OKB 的商城）里接入 Web3。以太坊、X Layer（OKB 所在链）、BSC、Polygon 等以太坊兼容链规则相同。
+
+| 编号 | 练习 | 学什么 | 状态 |
+|------|------|--------|------|
+| 0 | [迷你 PoW 区块链](exercises/00-mini-chain/README.md) | 区块、哈希链、工作量证明、防篡改 | ✅ |
+| 1 | [私钥 → 以太坊地址](exercises/01-eth-address/README.md) | secp256k1、Keccak-256、EIP-55 校验和 | ✅ |
+| 2 | [消息签名与恢复签名者](exercises/02-eth-signature/README.md) | EIP-191、r/s/v、低 s 规则、用钱包登录 | ✅ |
+| 3 | [交易编码与交易哈希](exercises/03-eth-transaction/README.md) | RLP、EIP-155、EIP-1559、恢复发送者 | ✅ |
+| 4 | ABI 编码 | 函数选择器、ERC-20 transfer 调用数据 | 待做 |
+| 5 | 事件日志解码 | Transfer 事件、topics 与 data，确认收款的原理 | 待做 |
+| 6 | 结构化签名（EIP-712） | 订单、授权签名 | 待做 |
+| 7 | 读取链上数据（JSON-RPC） | 余额、nonce、交易查询 | 待做 |
+| 8 | 发送交易 | 构造、签名、广播、等待回执 | 待做 |
+| 9 | 收款确认服务 | 监听原生币与代币到账、确认数 | 待做 |
 
 ## 参考资料
 
