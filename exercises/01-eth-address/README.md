@@ -1,6 +1,6 @@
 # 练习 1：私钥 → 以太坊地址
 
-代码：[`src/eth/address.rs`](../../src/eth/address.rs) ｜ 演示：`cargo run --example 01_address` ｜ 测试：`cargo test eth::address`
+代码：[`src/lib.rs`](src/lib.rs) ｜ 演示：[`examples/demo.rs`](examples/demo.rs)，运行 `cargo run -p ex01-eth-address --example demo` ｜ 测试：`cargo test -p ex01-eth-address`
 
 ## 一句话
 
@@ -64,8 +64,8 @@ Rust 里要用 `sha3::Keccak256`，用错成 `Sha3_256` 会得到一个"看起�
 
 ## 动手试试
 
-1. 运行 `cargo run --example 01_address`，对照上面的步骤看每一行输出
-2. 把 `address.rs` 里的 `Keccak256` 换成 `sha3::Sha3_256`，运行 `cargo test eth::address`，看哪些测试失败、为什么
+1. 运行 `cargo run -p ex01-eth-address --example demo`，对照上面的步骤看每一行输出
+2. 把 `src/lib.rs` 里的 `Keccak256` 换成 `sha3::Sha3_256`，运行 `cargo test -p ex01-eth-address`，看哪些测试失败、为什么
 3. 在 `to_checksum` 里改成对原始字节做哈希，再跑一次测试
 
 ## 下一步

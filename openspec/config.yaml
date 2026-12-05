@@ -5,6 +5,15 @@ context: |
   All artifacts must be written in zh-CN.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
+rules:
+  design:
+    - 每个练习必须放在独立文件夹 exercises/NN-kebab-名称/（独立 crate，package 名 exNN-kebab-名称），说明该文件夹内的文件结构
+  tasks:
+    - 新练习的第一个任务是创建 exercises/NN-名称/ 文件夹、Cargo.toml（含 [lints] workspace = true）
+    - 每个任务组必须包含按注释规范补注释的要求（文件头、全部类型/字段/函数文档注释、关键步骤写"为什么"、测试写明规则与数据来源）
+    - 验证必须包含 cargo clippy -p <package> --all-targets -- -D warnings 无警告，并人工检查测试注释
+    - 学习笔记写在练习文件夹的 README.md
+
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 # Example:

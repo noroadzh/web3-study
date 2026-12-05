@@ -1,0 +1,12 @@
+[package]
+name = "ex01-eth-address"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+k256 = "0.14"
+sha3 = "0.12"
+hex = "0.4"
+
+[lints]
+workspace = true
