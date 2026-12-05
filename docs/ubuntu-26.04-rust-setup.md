@@ -85,8 +85,8 @@ sudo apt install -y pkg-config libssl-dev clang
 后续阶段可按需安装：
 
 ```bash
-# Foundry（Solidity 合约开发与测试）
-curl -L https://foundry.paradigm.xyz | bash && foundryup
+# Foundry（本地测试链 anvil；练习 7–9 的测试需要）✅ 已安装 1.10.1（~/.foundry/bin）
+curl -L https://foundry.paradigm.xyz | bash && ~/.foundry/bin/foundryup
 
 # Solana CLI + Anchor（以官方文档为准）
 # https://solana.com/docs/intro/installation
