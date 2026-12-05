@@ -46,3 +46,4 @@ workspace 共享根目录 `Cargo.lock` 和 `target/`，依赖版本保持现状�
 - [lint 对 examples、测试辅助函数报大量警告] → 这正是规范要求的范围，逐项补注释；若某条 lint 在 example 的 `main` 上不适用，以注释补齐而不是关闭 lint
 - [README/笔记中的相对链接失效] → 移动后用 grep 检查所有 `](` 链接指向的文件存在
 - [学习者沿用旧命令 `cargo run --example 01_address` 报错] → 根 README "快速开始"更新为新命令
+- [实际发生] 移动与补注释在同一提交（002050d），`main.rs`、`lib.rs` 改动超过 50%，git 默认阈值下记为删除 + 新建而非重命名 → 用 `git log --follow -M30% -- <文件>` 可追溯完整历史；以后移动文件应单独提交
