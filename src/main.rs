@@ -26,7 +26,10 @@ impl Block {
 
     /// 挖矿：不断递增 nonce，直到哈希满足难度
     fn mine(index: u64, data: &str, prev_hash: &str) -> Block {
-        let timestamp = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+        let timestamp = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_secs();
         let mut block = Block {
             index,
             timestamp,
@@ -52,7 +55,9 @@ struct Chain {
 
 impl Chain {
     fn new() -> Self {
-        Chain { blocks: vec![Block::mine(0, "genesis", &"0".repeat(64))] }
+        Chain {
+            blocks: vec![Block::mine(0, "genesis", &"0".repeat(64))],
+        }
     }
 
     fn add(&mut self, data: &str) {
@@ -78,7 +83,10 @@ fn main() {
     chain.add("Bob -> Carol: 3");
 
     for b in &chain.blocks {
-        println!("#{} nonce={:<8} hash={} data={}", b.index, b.nonce, b.hash, b.data);
+        println!(
+            "#{} nonce={:<8} hash={} data={}",
+            b.index, b.nonce, b.hash, b.data
+        );
     }
     println!("链是否有效: {}", chain.is_valid());
 }

@@ -6,3 +6,5 @@ edition = "2021"
 [dependencies]
 sha2 = "0.10"
 hex = "0.4"
+k256 = "0.14"
+sha3 = "0.12"

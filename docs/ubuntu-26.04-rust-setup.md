@@ -43,7 +43,19 @@ export RUSTUP_UPDATE_ROOT=https://rsproxy.cn/rustup
 curl --proto '=https' --tlsv1.2 -sSf https://rsproxy.cn/rustup-init.sh | sh
 ```
 
-crates.io 镜像，写入 `~/.cargo/config.toml`：
+crates.io 镜像，写入 `~/.cargo/config.toml`。✅ **本虚拟机实际使用的是中科大（ustc）镜像：**
+
+```toml
+[source.crates-io]
+replace-with = "ustc"
+
+[source.ustc]
+registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+```
+
+> 配置镜像后，`cargo search` / `cargo info` 会报错 `crates-io is replaced with non-remote-registry source`，需加 `--registry crates-io` 直接查询官方源。
+
+或者使用 rsproxy 镜像：
 
 ```toml
 [source.crates-io]
