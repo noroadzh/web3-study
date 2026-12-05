@@ -1,0 +1,16 @@
+[package]
+name = "ex06-eth-eip712"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ex03-eth-transaction = { path = "../03-eth-transaction" }
+ex04-eth-abi = { path = "../04-eth-abi" }
+sha3 = "0.12"
+hex = "0.4"
+
+[dev-dependencies]
+ex01-eth-address = { path = "../01-eth-address" }
+
+[lints]
+workspace = true
