@@ -17,6 +17,7 @@ cargo run -p ex05-eth-event-logs --example demo  # 练习 5：拆解真实 USDT 
 cargo run -p ex06-eth-eip712 --example demo      # 练习 6：商城订单签名
 anvil &                                          # 练习 7–9 需要本地链（Foundry）
 cargo run -p ex07-eth-rpc --example demo         # 练习 7：读取链状态
+cargo run -p ex08-eth-send-tx --example demo     # 练习 8：发送转账并等回执
 ```
 
 ## 开发流程
@@ -42,6 +43,7 @@ exercises/         每个练习一个文件夹（独立 crate：代码、测试�
   05-eth-event-logs/ 练习 5：事件日志解码
   06-eth-eip712/   练习 6：结构化签名（EIP-712）
   07-eth-rpc/      练习 7：读取链上数据（JSON-RPC）
+  08-eth-send-tx/  练习 8：发送交易与等待回执
 docs/              环境搭建、设计文档
 openspec/specs/    已归档的功能规格
 openspec/changes/  进行中的变更提案
@@ -63,7 +65,7 @@ CLAUDE.md          Claude Code 项目约定
 | 5 | [事件日志解码](exercises/05-eth-event-logs/README.md) | Transfer 事件、topics 与 data，确认收款的原理 | ✅ |
 | 6 | [结构化签名（EIP-712）](exercises/06-eth-eip712/README.md) | 类型哈希、域分隔符、商城订单签名 | ✅ |
 | 7 | [读取链上数据（JSON-RPC）](exercises/07-eth-rpc/README.md) | 请求与响应、quantity/data、本地测试节点 Anvil | ✅ |
-| 8 | 发送交易 | 构造、签名、广播、等待回执 | 待做 |
+| 8 | [发送交易](exercises/08-eth-send-tx/README.md) | 构造、签名、广播、等待回执 | ✅ |
 | 9 | 收款确认服务 | 监听原生币与代币到账、确认数 | 待做 |
 
 ## 参考资料
