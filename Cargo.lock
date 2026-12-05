@@ -359,6 +359,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "ex09-eth-payment-watch"
+version = "0.1.0"
+dependencies = [
+ "ex03-eth-transaction",
+ "ex04-eth-abi",
+ "ex05-eth-event-logs",
+ "ex07-eth-rpc",
+ "ex08-eth-send-tx",
+ "hex",
+ "serde_json",
+]
+
+[[package]]
 name = "ff"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
