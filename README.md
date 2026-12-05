@@ -1,14 +1,36 @@
 # Rust Web3 学习
 
-## 环境准备
+## 快速开始
 
-> Ubuntu 26.04 完整搭建步骤见 [docs/ubuntu-26.04-rust-setup.md](docs/ubuntu-26.04-rust-setup.md)
+开发环境为 Ubuntu 26.04.1 LTS，完整搭建步骤见 [docs/ubuntu-26.04-rust-setup.md](docs/ubuntu-26.04-rust-setup.md)。
 
 ```bash
-# 安装 Rust（Windows 下载 rustup-init.exe：https://rustup.rs）
-rustup default stable
+git clone git@github.com:noroadzh/web3-study.git
+cd web3-study
 cargo run     # 运行迷你区块链示例
 cargo test    # 运行测试
+```
+
+## 开发流程
+
+使用 Claude Code 的 Plan 模式 + [superpowers](https://github.com/obra/superpowers) + [OpenSpec](https://github.com/Fission-AI/OpenSpec)：
+
+1. 规划：brainstorming 澄清需求 → `/openspec-propose` 生成变更提案，确认后再写代码
+2. 实现：`/openspec-apply-change`，测试先行
+3. 验证：`/openspec-verify-change`，`cargo test` 必须通过
+4. 归档：`/openspec-archive-change`
+
+详细约定见 [CLAUDE.md](CLAUDE.md)。
+
+## 目录结构
+
+```
+src/main.rs        阶段 1 练习：带 PoW 的迷你区块链
+docs/              环境搭建等文档
+openspec/specs/    已归档的功能规格
+openspec/changes/  进行中的变更提案
+.claude/skills/    OpenSpec 为 Claude Code 生成的 skills（链接到 .agents/skills/）
+CLAUDE.md          Claude Code 项目约定
 ```
 
 ## 学习路线
