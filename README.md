@@ -13,6 +13,7 @@ cargo run -p ex01-eth-address --example demo     # 练习 1：私钥 → 地址�
 cargo run -p ex02-eth-signature --example demo   # 练习 2：用钱包登录演示
 cargo run -p ex03-eth-transaction --example demo # 练习 3：交易从字段到哈希
 cargo run -p ex04-eth-abi --example demo         # 练习 4：拆解合约调用数据
+cargo run -p ex05-eth-event-logs --example demo  # 练习 5：拆解真实 USDT 转账日志
 ```
 
 ## 开发流程
@@ -35,6 +36,7 @@ exercises/         每个练习一个文件夹（独立 crate：代码、测试�
   02-eth-signature/ 练习 2：消息签名与恢复签名者
   03-eth-transaction/ 练习 3：交易编码与交易哈希
   04-eth-abi/      练习 4：ABI 编码
+  05-eth-event-logs/ 练习 5：事件日志解码
 docs/              环境搭建、设计文档
 openspec/specs/    已归档的功能规格
 openspec/changes/  进行中的变更提案
@@ -53,7 +55,7 @@ CLAUDE.md          Claude Code 项目约定
 | 2 | [消息签名与恢复签名者](exercises/02-eth-signature/README.md) | EIP-191、r/s/v、低 s 规则、用钱包登录 | ✅ |
 | 3 | [交易编码与交易哈希](exercises/03-eth-transaction/README.md) | RLP、EIP-155、EIP-1559、恢复发送者 | ✅ |
 | 4 | [ABI 编码](exercises/04-eth-abi/README.md) | 函数选择器、静态与动态参数、ERC-20 调用数据 | ✅ |
-| 5 | 事件日志解码 | Transfer 事件、topics 与 data，确认收款的原理 | 待做 |
+| 5 | [事件日志解码](exercises/05-eth-event-logs/README.md) | Transfer 事件、topics 与 data，确认收款的原理 | ✅ |
 | 6 | 结构化签名（EIP-712） | 订单、授权签名 | 待做 |
 | 7 | 读取链上数据（JSON-RPC） | 余额、nonce、交易查询 | 待做 |
 | 8 | 发送交易 | 构造、签名、广播、等待回执 | 待做 |

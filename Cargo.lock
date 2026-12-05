@@ -240,6 +240,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "ex05-eth-event-logs"
+version = "0.1.0"
+dependencies = [
+ "ex01-eth-address",
+ "ex04-eth-abi",
+ "hex",
+ "sha3",
+]
+
+[[package]]
 name = "ff"
 version = "0.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
